@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>জব প্রিপারেশন স্কুল | ইউজার ড্যাশবোর্ড</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fb; padding-top: 80px; }
+        .navbar { background: white; padding: 12px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+        .navbar .container-nav { max-width: 1300px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: bold; color: #1e3c5c; cursor: pointer; }
+        .logo span { background: #1e3c5c; color: white; padding: 4px 10px; border-radius: 30px; font-size: 12px; margin-left: 8px; }
+        .nav-links { display: flex; gap: 15px; align-items: center; }
+        .btn-logout { background: #e74c3c; color: white; padding: 6px 15px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+        .welcome-card { background: linear-gradient(135deg, #1e3c5c, #0f2b44); color: white; border-radius: 25px; padding: 25px; margin: 15px 0; }
+        .alert-section { background: #fff3e0; border-left: 5px solid #ff9800; border-radius: 15px; padding: 15px; margin: 15px 0; }
+        .progress-section { background: white; border-radius: 20px; padding: 20px; margin: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .progress-bar-container { background: #e0e0e0; border-radius: 25px; height: 15px; margin: 12px 0; overflow: hidden; }
+        .progress-bar { background: linear-gradient(135deg, #27ae60, #2ecc71); width: 0%; height: 100%; border-radius: 25px; transition: width 0.5s; }
+        
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 25px 0; }
+        .stat-card { background: white; padding: 20px; border-radius: 18px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); cursor: pointer; transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-3px); }
+        .stat-card i { font-size: 38px; color: #1e3c5c; margin-bottom: 10px; }
+        .stat-card h3 { font-size: 32px; font-weight: bold; color: #1e3c5c; }
+        .stat-card p { font-size: 14px; color: #666; }
+        
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+        .section-title { font-size: 22px; font-weight: bold; color: #1e3c5c; border-left: 4px solid #ff9800; padding-left: 15px; }
+        .toggle-icon { background: #1e3c5c; color: white; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 18px; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .toggle-icon:hover { background: #ff9800; }
+        .hidden-content { display: none; margin-top: 15px; }
+        .hidden-content.show { display: block; }
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .item-card { background: #f8fafc; border-radius: 18px; overflow: hidden; border: 1px solid #e2e8f0; transition: 0.3s; }
+        .item-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .item-image { width: 100%; height: 200px; object-fit: cover; background: #f0f0f0; cursor: pointer; }
+        .circular-image { height: 180px; }
+        .item-content { padding: 18px; }
+        .item-title { font-size: 18px; font-weight: bold; color: #1e3c5c; margin-bottom: 6px; }
+        .item-meta { color: #ff9800; font-weight: 500; margin-bottom: 10px; font-size: 13px; }
+        .item-text { margin: 10px 0; color: #555; line-height: 1.5; font-size: 14px; }
+        .answer-btn { background: #1e3c5c; color: white; border: none; padding: 8px 20px; border-radius: 25px; cursor: pointer; margin-top: 10px; font-size: 13px; margin-right: 8px; }
+        .answer-area { background: #eef2f7; margin-top: 12px; padding: 12px; border-radius: 12px; display: none; font-size: 14px; line-height: 1.5; }
+        .answer-area.show { display: block; }
+        .date-text { color: #888; font-size: 12px; margin-top: 8px; }
+        .item-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+        .apply-link { background: #27ae60; color: white; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 13px; font-weight: bold; display: inline-block; transition: 0.3s; border: none; cursor: pointer; }
+        .apply-link:hover { background: #219a52; }
+        .buttons-group { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        
+        .recent-questions-section, .job-circulars-section { background: white; border-radius: 25px; padding: 20px; margin: 25px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .toggle-section { background: white; border-radius: 25px; padding: 25px; margin: 25px 0; }
+        .toggle-buttons { display: flex; gap: 12px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap; }
+        .toggle-btn-main { padding: 10px 25px; border: none; border-radius: 40px; font-size: 15px; font-weight: 600; cursor: pointer; background: #e2e8f0; color: #333; transition: 0.3s; }
+        .toggle-btn-main.active { background: #1e3c5c; color: white; }
+        .content-panel { display: none; }
+        .content-panel.active { display: block; }
+        .video-grid, .pdf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .video-item, .pdf-item { background: #f8fafc; border-radius: 15px; padding: 18px; display: flex; align-items: center; gap: 15px; border: 1px solid #e2e8f0; transition: 0.3s; cursor: pointer; }
+        .video-item:hover, .pdf-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .test-results { background: white; border-radius: 20px; padding: 20px; margin-top: 20px; display: none; }
+        .test-result-item { background: #f8fafc; padding: 12px; border-radius: 10px; margin: 8px 0; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
+        
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; }
+        .video-modal, .pdf-modal, .pdf-list-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; z-index: 1002; width: 90%; max-width: 1000px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden; }
+        .pdf-list-modal { max-width: 500px; }
+        .modal-header { background: #1e3c5c; color: white; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header button { background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+        .video-container iframe { width: 100%; height: 450px; border: none; }
+        .pdf-container iframe { width: 100%; height: 70vh; border: none; }
+        .modal-actions { padding: 12px; text-align: center; background: #f8f9fa; border-top: 1px solid #ddd; }
+        .test-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; z-index: 1002; width: 90%; max-width: 800px; max-height: 85vh; overflow-y: auto; }
+        .test-modal-header { background: #1e3c5c; color: white; padding: 15px; text-align: center; position: sticky; top: 0; }
+        .test-timer { font-size: 16px; background: #ffd700; color: #1e3c5c; padding: 4px 12px; border-radius: 25px; display: inline-block; }
+        .whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background: #25D366; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 999; text-decoration: none; }
+        .whatsapp-btn i { color: white; font-size: 28px; }
+        .footer { text-align: center; padding: 25px; color: #666; margin-top: 30px; border-top: 1px solid #ddd; font-size: 13px; }
+        .login-container { max-width: 400px; margin: 80px auto; background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+        .login-container input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 30px; font-size: 14px; }
+        .image-zoom-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 15px; z-index: 1010; max-width: 90vw; max-height: 90vh; overflow: auto; padding: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .image-zoom-modal img { max-width: 100%; height: auto; border-radius: 10px; }
+        .pdf-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; margin: 8px 0; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; cursor: pointer; transition: 0.2s; }
+        .pdf-list-item:hover { background: #e8f5e9; }
+        .loading { text-align: center; padding: 30px; color: #1e3c5c; }
+        .login-loading { display: inline-block; width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #27ae60; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 768px) { .items-grid { grid-template-columns: 1fr; } .video-container iframe { height: 250px; } .stats { grid-template-columns: repeat(2, 1fr); } .stat-card h3 { font-size: 28px; } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="navbar" id="navbar" style="display:none;">
+    <div class="container-nav">
+        <div class="logo" onclick="location.reload()">📘 JobPrep School <span>প্রস্তুতি শুরু করুন</span></div>
+        <div class="nav-links">
+            <span id="userNameDisplay"></span>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div id="loginForm" class="login-container">
+        <h2>🔐 জব প্রিপারেশন স্কুল</h2>
+        <p>লগইন করে প্রস্তুতি শুরু করুন</p>
+        <input type="email" id="loginEmail" placeholder="ইমেইল">
+        <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড">
+        <button class="apply-link" style="width:100%; padding:12px; font-size:15px;" onclick="doLogin()">লগইন করুন</button>
+        <div id="loginStatus" style="margin-top:12px; font-size:13px;"></div>
+    </div>
+
+    <div id="dashboardContent" style="display:none;">
+        <div class="welcome-card"><h2>👋 স্বাগতম, <span id="userName">শিক্ষার্থী</span>!</h2><p>আপনার ব্যক্তিগত ড্যাশবোর্ড</p></div>
+
+        <div class="alert-section"><i class="fas fa-bell"></i> 📢 নতুন আপডেট<p>✨ নতুন কন্টেন্ট যুক্ত হয়েছে! নিচে দেখুন।</p></div>
+
+        <div class="progress-section">
+            <h3><i class="fas fa-chart-line"></i> আপনার অগ্রগতি</h3>
+            <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="completion-text" id="completionPercent" style="font-size:13px;">0% সম্পন্ন</div>
+        </div>
+
+        <!-- সাম্প্রতিক প্রশ্ন সেকশন -->
+        <div class="recent-questions-section">
+            <div class="section-header">
+                <div class="section-title"><i class="fas fa-question-circle"></i> 🎯 সাম্প্রতিক প্রশ্ন</div>
+                <button class="toggle-icon" onclick="toggleSection('questionsContent')"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div id="questionsContent" class="hidden-content">
+                <div class="items-grid" id="questionsGrid"><div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div></div>
+            </div>
+        </div>
+
+        <!-- জব সার্কুলার সেকশন -->
+        <div class="job-circulars-section">
+            <div class="section-header">
+                <div class="section-title"><i class="fas fa-briefcase"></i> 💼 সর্বশেষ জব সার্কুলার</div>
+                <button class="toggle-icon" onclick="toggleSection('circularsContent')"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div id="circularsContent" class="hidden-content">
+                <div class="items-grid" id="circularsGrid"><div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card" onclick="showPanel('video')"><i class="fas fa-video"></i><h3 id="videoCount">0</h3><p>ভিডিও লেকচার</p></div>
+            <div class="stat-card" onclick="showPanel('pdf')"><i class="fas fa-file-pdf"></i><h3 id="pdfCount">0</h3><p>PDF ডাউনলোড</p></div>
+            <div class="stat-card" onclick="showPanel('test')"><i class="fas fa-tasks"></i><h3 id="testCount">0</h3><p>মডেল টেস্ট</p></div>
+            <div class="stat-card" onclick="showResults()"><i class="fas fa-chart-bar"></i><h3 id="resultCount">0</h3><p>ফলাফল</p></div>
+        </div>
+
+        <div id="testResultsSection" class="test-results"><h3><i class="fas fa-chart-bar"></i> আপনার টেস্ট ফলাফল</h3><div id="resultsList"></div></div>
+
+        <div class="toggle-section">
+            <div class="toggle-buttons">
+                <button class="toggle-btn-main active" onclick="showPanel('video')">🎥 ভিডিও লেকচার</button>
+                <button class="toggle-btn-main" onclick="showPanel('pdf')">📄 PDF ডাউনলোড</button>
+                <button class="toggle-btn-main" onclick="showPanel('test')">📝 মডেল টেস্ট</button>
+                <button class="toggle-btn-main" onclick="showResults()">📊 ফলাফল</button>
+            </div>
+            <div id="videoPanel" class="content-panel active"><div class="video-grid" id="videoGrid"><div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div></div></div>
+            <div id="pdfPanel" class="content-panel"><div class="pdf-grid" id="pdfGrid"><div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div></div></div>
+            <div id="testPanel" class="content-panel"><div style="text-align:center; padding:30px;"><i class="fas fa-file-alt" style="font-size:50px; color:#1e3c5c;"></i><h3 style="margin:15px 0;">মডেল টেস্ট</h3><button class="apply-link" onclick="startFullTest()">টেস্ট শুরু করুন</button></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer" id="footer" style="display:none;"><p>© 2025 জব প্রিপারেশন স্কুল</p></div>
+<a href="https://wa.me/8801234567890" target="_blank" class="whatsapp-btn" id="whatsappBtn" style="display:none;"><i class="fab fa-whatsapp"></i></a>
+
+<!-- মডাল গুলো -->
+<div id="videoModal" class="video-modal"><div class="modal-header"><h3><i class="fas fa-video"></i> <span id="videoTitle">ভিডিও প্লেয়ার</span></h3><button onclick="closeVideoModal()">&times;</button></div><div class="video-container"><iframe id="videoIframe" src="" frameborder="0" allowfullscreen></iframe></div><div class="modal-actions"><button class="apply-link" onclick="closeVideoModal()">বন্ধ করুন</button></div></div>
+
+<div id="pdfListModal" class="pdf-list-modal"><div class="modal-header"><h3 id="pdfListTitle"><i class="fas fa-file-pdf"></i> PDF লিস্ট</h3><button onclick="closePDFListModal()">&times;</button></div><div id="pdfListContent" style="padding:15px;"></div><div class="modal-actions"><button class="apply-link" onclick="closePDFListModal()">বন্ধ করুন</button></div></div>
+
+<div id="pdfViewerModal" class="pdf-modal"><div class="modal-header"><h3><i class="fas fa-file-pdf"></i> <span id="pdfViewerTitle">PDF ভিউয়ার</span></h3><button onclick="closePDFViewerModal()">&times;</button></div><div class="pdf-container"><iframe id="pdfViewerIframe" src=""></iframe></div><div class="modal-actions"><button class="apply-link" onclick="downloadCurrentPDF()"><i class="fas fa-download"></i> ডাউনলোড</button><button class="apply-link" onclick="closePDFViewerModal()">বন্ধ করুন</button></div></div>
+
+<div id="imageZoomModal" class="image-zoom-modal"><div class="modal-header"><h3>ছবি প্রিভিউ</h3><button onclick="closeImageZoom()">&times;</button></div><img id="zoomImage" src=""></div>
+
+<div id="testModal" class="test-modal"><div class="test-modal-header"><h2>মডেল টেস্ট</h2><div class="test-timer" id="testTimer">সময়: 60:00</div></div><div id="testQuestionsContainer"></div><div style="padding:15px; text-align:center;"><button class="apply-link" onclick="submitTest()">জমা দিন</button><button class="apply-link" style="background:#e74c3c; margin-left:10px;" onclick="closeTestModal()">বন্ধ করুন</button></div></div>
+
+<div id="overlay" class="overlay" onclick="closeAllModals()"></div>
+
+<script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzY9Mg6nNfaUGxxL3wLIfyehIhuUywjOh1IiNn0XrwRc_YUnDeHSnHD-Z2NMhCWHK2Fxw/exec';
+    
+    let currentUser = null;
+    let currentPdfUrl = "";
+    let currentPdfName = "";
+    let appData = { videos: [], pdfs: [], questions: [], testQuestions: [], circulars: [], testResults: [] };
+    let currentTestQuestions = [], userAnswers = [], testStartTime = null, testTimerInterval = null;
+
+    function toggleSection(id) {
+        let elem = document.getElementById(id);
+        let section = elem.parentElement;
+        let btn = section.querySelector('.toggle-icon');
+        if(elem.classList.contains('show')) {
+            elem.classList.remove('show');
+            btn.innerHTML = '<i class="fas fa-chevron-down"></i>';
+        } else {
+            elem.classList.add('show');
+            btn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+        }
+    }
+
+    async function doLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        if(!email || !password) {
+            document.getElementById('loginStatus').innerHTML = '<span style="color:red;">ইমেইল ও পাসওয়ার্ড দিন</span>';
+            return;
+        }
+        
+        document.getElementById('loginStatus').innerHTML = '<span class="login-loading"></span> লগইন হচ্ছে...';
+        
+        try {
+            const response = await fetch(API_URL + `?action=login&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+            const result = await response.json();
+            
+            if(result.success && result.data && result.data.role !== 'admin') {
+                currentUser = result.data;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('dashboardContent').style.display = 'block';
+                document.getElementById('navbar').style.display = 'block';
+                document.getElementById('footer').style.display = 'block';
+                document.getElementById('whatsappBtn').style.display = 'flex';
+                document.getElementById('userName').innerText = currentUser.name;
+                document.getElementById('userNameDisplay').innerHTML = `👋 ${currentUser.name}`;
+                await loadAllData();
+            } else if(result.success && result.data && result.data.role === 'admin') {
+                document.getElementById('loginStatus').innerHTML = '<span style="color:red;">এডমিন প্যানেল ব্যবহার করুন!</span>';
+            } else {
+                document.getElementById('loginStatus').innerHTML = '<span style="color:red;">লগইন ব্যর্থ! ইমেইল/পাসওয়ার্ড ভুল</span>';
+            }
+        } catch(e) {
+            console.error(e);
+            document.getElementById('loginStatus').innerHTML = '<span style="color:red;">API সংযোগ ব্যর্থ!</span>';
+        }
+    }
+
+    async function loadAllData() {
+        try {
+            let [videos, pdfs, questions, testQuestions, circulars] = await Promise.all([
+                fetch(API_URL + '?action=getVideos').then(r => r.json()),
+                fetch(API_URL + '?action=getPDFs').then(r => r.json()),
+                fetch(API_URL + '?action=getRecentQuestions').then(r => r.json()),
+                fetch(API_URL + '?action=getTestQuestions').then(r => r.json()),
+                fetch(API_URL + '?action=getJobCirculars').then(r => r.json())
+            ]);
+            appData.videos = (videos.data || videos || []).filter(v => v.active !== false);
+            appData.pdfs = (pdfs.data || pdfs || []).filter(p => p.active !== false);
+            appData.questions = (questions.data || questions || []).filter(q => q.active !== false);
+            appData.testQuestions = (testQuestions.data || testQuestions || []).filter(t => t.active !== false);
+            appData.circulars = (circulars.data || circulars || []).filter(c => c.active !== false);
+            await loadTestResults();
+            renderAll();
+            updateStats();
+        } catch(e) { console.error('Load error:', e); }
+    }
+
+    async function loadTestResults() {
+        try {
+            let res = await fetch(API_URL + `?action=getTestResults&email=${encodeURIComponent(currentUser.email)}`);
+            let data = await res.json();
+            appData.testResults = data.data || [];
+        } catch(e) {}
+    }
+
+    function renderAll() {
+        renderQuestions();
+        renderCirculars();
+        renderVideos();
+        renderPDFs();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsGrid');
+        if(!container) return;
+        if(appData.questions.length === 0) { container.innerHTML = '<div class="loading">কোনো প্রশ্ন নেই</div>'; return; }
+        
+        container.innerHTML = appData.questions.map(q => `
+            <div class="item-card">
+                <img src="${q.image_link || 'https://picsum.photos/id/20/400/200'}" class="item-image" onerror="this.src='https://picsum.photos/id/20/400/200'" onclick="openImageZoom('${q.image_link}')">
+                <div class="item-content">
+                    <div class="item-title">📌 ${escapeHtml(q.title)}</div>
+                    <div class="item-text">${escapeHtml(q.question_text)}</div>
+                    <button class="answer-btn" onclick="toggleAnswer(${q.id})"><i class="fas fa-lightbulb"></i> উত্তর দেখুন</button>
+                    <div id="answer_${q.id}" class="answer-area"><i class="fas fa-check-circle" style="color:#27ae60"></i> ${escapeHtml(q.answer)}</div>
+                    <div class="date-text"><i class="far fa-calendar-alt"></i> ${escapeHtml(q.date)}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderCirculars() {
+        const container = document.getElementById('circularsGrid');
+        if(!container) return;
+        if(appData.circulars.length === 0) { container.innerHTML = '<div class="loading">কোনো সার্কুলার নেই</div>'; return; }
+        
+        container.innerHTML = appData.circulars.map(c => `
+            <div class="item-card">
+                <img src="${c.image_link || 'https://picsum.photos/id/100/400/200'}" class="item-image circular-image" onerror="this.src='https://picsum.photos/id/100/400/200'" onclick="openImageZoom('${c.image_link}')">
+                <div class="item-content">
+                    <div class="item-title">💼 ${escapeHtml(c.title)}</div>
+                    <div class="item-meta"><i class="fas fa-building"></i> ${escapeHtml(c.organization)}</div>
+                    <div class="item-text">
+                        📍 ${escapeHtml(c.location)} | 💰 ${escapeHtml(c.salary)}<br>
+                        📅 শেষ: ${escapeHtml(c.deadline)} | 🎓 ${escapeHtml(c.experience) || 'উল্লেখিত নয়'}<br>
+                        📝 ${escapeHtml(c.details)}
+                    </div>
+                    <div class="buttons-group">
+                        <a href="${c.job_link || '#'}" target="_blank" class="apply-link"><i class="fas fa-paper-plane"></i> আবেদন করুন</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleAnswer(id) {
+        let ans = document.getElementById(`answer_${id}`);
+        if(ans) ans.classList.toggle('show');
+    }
+
+    function renderPDFs() {
+        const container = document.getElementById('pdfGrid');
+        if(!container) return;
+        if(appData.pdfs.length === 0) { container.innerHTML = '<div class="loading">কোনো PDF নেই</div>'; return; }
+        
+        const grouped = {};
+        appData.pdfs.forEach(pdf => {
+            let subject = pdf.subject || 'অন্যান্য';
+            if(!grouped[subject]) grouped[subject] = [];
+            grouped[subject].push(pdf);
+        });
+        
+        container.innerHTML = Object.entries(grouped).map(([subject, pdfs]) => `
+            <div class="pdf-item" onclick='showPDFList("${escapeHtml(subject)}", ${JSON.stringify(pdfs).replace(/"/g, '&quot;')})'>
+                <i class="fas fa-folder" style="font-size:35px; color:#1e3c5c"></i>
+                <div><h4>${escapeHtml(subject)}</h4><p>${pdfs.length} টি PDF</p></div>
+                <i class="fas fa-file-pdf" style="font-size:28px; color:#e74c3c;"></i>
+            </div>
+        `).join('');
+    }
+
+    function showPDFList(subjectName, pdfsArray) {
+        document.getElementById('pdfListTitle').innerHTML = `<i class="fas fa-file-pdf"></i> ${escapeHtml(subjectName)} - PDF লিস্ট`;
+        document.getElementById('pdfListContent').innerHTML = pdfsArray.map((pdf, idx) => `
+            <div class="pdf-list-item" onclick="openPDFViewer('${pdf.drive_link || ''}', '${escapeHtml(pdf.title || 'PDF-' + (idx+1))}')">
+                <div><i class="fas fa-file-pdf" style="color:#e74c3c; font-size:20px; margin-right:10px;"></i><strong>${escapeHtml(pdf.title || 'PDF-' + (idx+1))}</strong><br><small>📦 ${pdf.size || 'N/A'}</small></div>
+                <i class="fas fa-chevron-right" style="color:#1e3c5c;"></i>
+            </div>
+        `).join('');
+        document.getElementById('pdfListModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closePDFListModal() { document.getElementById('pdfListModal').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+
+    function openPDFViewer(pdfUrl, pdfName) {
+        if(!pdfUrl || pdfUrl === '#') { alert('PDF লিংক নেই'); return; }
+        currentPdfUrl = pdfUrl; currentPdfName = pdfName;
+        let embedUrl = pdfUrl.includes('drive.google.com') ? pdfUrl.replace('/view', '/preview') : pdfUrl;
+        document.getElementById('pdfViewerTitle').innerHTML = escapeHtml(pdfName);
+        document.getElementById('pdfViewerIframe').src = embedUrl;
+        closePDFListModal();
+        document.getElementById('pdfViewerModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closePDFViewerModal() { document.getElementById('pdfViewerIframe').src = ''; document.getElementById('pdfViewerModal').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+    function downloadCurrentPDF() { if(currentPdfUrl) window.open(currentPdfUrl, '_blank'); }
+
+    function renderVideos() {
+        const container = document.getElementById('videoGrid');
+        if(!container) return;
+        if(appData.videos.length === 0) { container.innerHTML = '<div class="loading">কোনো ভিডিও নেই</div>'; return; }
+        container.innerHTML = appData.videos.map(v => `
+            <div class="video-item" onclick='openVideoPlayer("${v.youtube_link || ''}", "${escapeHtml(v.title)}")'>
+                <i class="fab fa-youtube" style="font-size:35px; color:#ff0000"></i>
+                <div><h4>${escapeHtml(v.title)}</h4><p>⏱️ ${v.duration || 'N/A'} | 📚 ${v.subject || 'General'}</p></div>
+                <i class="fas fa-play-circle" style="font-size:28px; color:#1e3c5c;"></i>
+            </div>
+        `).join('');
+    }
+
+    function openVideoPlayer(link, title) {
+        if(!link) { alert('ভিডিও লিংক নেই'); return; }
+        let videoId = getYouTubeId(link);
+        let embedUrl = videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0` : link;
+        document.getElementById('videoTitle').innerHTML = title;
+        document.getElementById('videoIframe').src = embedUrl;
+        document.getElementById('videoModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+    function closeVideoModal() { document.getElementById('videoIframe').src = ''; document.getElementById('videoModal').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+
+    function getYouTubeId(url) {
+        if(!url) return null;
+        let match = url.match(/[?&]v=([^&]+)/);
+        if(match) return match[1];
+        match = url.match(/youtu\.be\/([^?&]+)/);
+        return match ? match[1] : null;
+    }
+
+    function startFullTest() {
+        if(!appData.testQuestions.length) { alert('কোনো টেস্ট প্রশ্ন নেই'); return; }
+        currentTestQuestions = appData.testQuestions.map((q,idx) => ({ id: idx, text: q.question_text, options: [q.option_a, q.option_b, q.option_c, q.option_d], correct: parseInt(q.correct_answer) || 0 }));
+        userAnswers = new Array(currentTestQuestions.length).fill(null);
+        testStartTime = Date.now();
+        if(testTimerInterval) clearInterval(testTimerInterval);
+        testTimerInterval = setInterval(updateTimer, 1000);
+        renderTestModal();
+        document.getElementById('testModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function renderTestModal() {
+        let html = '';
+        currentTestQuestions.forEach((q,idx) => {
+            html += `<div style="margin:15px 0; padding:12px; background:#f8fafc; border-radius:12px;"><p><strong>${idx+1}. ${escapeHtml(q.text)}</strong></p>`;
+            q.options.forEach((opt,optIdx) => { html += `<label style="display:block; margin:8px 0;"><input type="radio" name="q${idx}" value="${optIdx}" onchange="selectAnswer(${idx}, ${optIdx})"> ${String.fromCharCode(65+optIdx)}. ${escapeHtml(opt)}</label>`; });
+            html += `</div>`;
+        });
+        document.getElementById('testQuestionsContainer').innerHTML = html;
+    }
+
+    function updateTimer() {
+        if(!testStartTime) return;
+        let remaining = Math.max(0, 3600 - Math.floor((Date.now() - testStartTime) / 1000));
+        document.getElementById('testTimer').innerHTML = `সময়: ${Math.floor(remaining/60).toString().padStart(2,'0')}:${(remaining%60).toString().padStart(2,'0')}`;
+        if(remaining <= 0) { clearInterval(testTimerInterval); submitTest(); }
+    }
+
+    function selectAnswer(qIndex, optIndex) { userAnswers[qIndex] = optIndex; }
+
+    async function submitTest() {
+        clearInterval(testTimerInterval);
+        let score = 0;
+        currentTestQuestions.forEach((q,idx) => { if(userAnswers[idx] === q.correct) score++; });
+        let percentage = Math.round((score / currentTestQuestions.length) * 100);
+        let currentDate = new Date().toLocaleDateString();
+        
+        await fetch(API_URL + `?action=saveTestResult&email=${encodeURIComponent(currentUser.email)}&test_name=মডেল টেস্ট&score=${score}&total=${currentTestQuestions.length}&percentage=${percentage}&date=${currentDate}`);
+        
+        closeTestModal();
+        alert(`পরীক্ষা সম্পন্ন! আপনার স্কোর: ${score}/${currentTestQuestions.length} (${percentage}%)`);
+        await loadTestResults();
+        showResults();
+    }
+
+    async function showResults() {
+        let resultsList = document.getElementById('resultsList');
+        if(appData.testResults.length > 0) {
+            resultsList.innerHTML = appData.testResults.map(r => `<div class="test-result-item"><span><strong>${escapeHtml(r.test_name)}</strong></span><span>স্কোর: ${r.score}/${r.total} (${r.percentage}%)</span><span>${escapeHtml(r.date)}</span></div>`).join('');
+            document.getElementById('resultCount').innerHTML = appData.testResults.length;
+        } else {
+            resultsList.innerHTML = '<p>কোনো টেস্ট রেজাল্ট নেই</p>';
+            document.getElementById('resultCount').innerHTML = '0';
+        }
+        document.getElementById('testResultsSection').style.display = 'block';
+    }
+
+    function updateStats() {
+        document.getElementById('videoCount').innerHTML = appData.videos.length;
+        document.getElementById('pdfCount').innerHTML = appData.pdfs.length;
+        document.getElementById('testCount').innerHTML = appData.testQuestions.length;
+        let totalVideos = appData.videos.length || 5;
+        let completedVideos = JSON.parse(localStorage.getItem('completed_' + currentUser.email) || '[]').length;
+        let percent = totalVideos > 0 ? Math.round((completedVideos / totalVideos) * 100) : 0;
+        document.getElementById('progressBar').style.width = percent + '%';
+        document.getElementById('completionPercent').innerHTML = `${percent}% সম্পন্ন (${completedVideos}/${totalVideos} টি লেসন)`;
+    }
+
+    function showPanel(panel) {
+        document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(panel + 'Panel').classList.add('active');
+        document.querySelectorAll('.toggle-btn-main').forEach((btn,i) => { btn.classList.remove('active'); if((panel === 'video' && i===0) || (panel === 'pdf' && i===1) || (panel === 'test' && i===2)) btn.classList.add('active'); });
+        document.getElementById('testResultsSection').style.display = 'none';
+    }
+
+    function closeTestModal() { if(testTimerInterval) clearInterval(testTimerInterval); document.getElementById('testModal').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+    function closeAllModals() { closeVideoModal(); closePDFListModal(); closePDFViewerModal(); closeTestModal(); closeImageZoom(); }
+    function openImageZoom(src) { if(src && src !== '') { document.getElementById('zoomImage').src = src; document.getElementById('imageZoomModal').style.display = 'block'; document.getElementById('overlay').style.display = 'block'; } }
+    function closeImageZoom() { document.getElementById('imageZoomModal').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+    function escapeHtml(str) { if(!str) return ''; return String(str).replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'); }
+    function logout() { localStorage.removeItem('currentUser'); window.location.reload(); }
+
+    if(localStorage.getItem('currentUser')) {
+        currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('dashboardContent').style.display = 'block';
+        document.getElementById('navbar').style.display = 'block';
+        document.getElementById('footer').style.display = 'block';
+        document.getElementById('whatsappBtn').style.display = 'flex';
+        document.getElementById('userName').innerText = currentUser.name;
+        document.getElementById('userNameDisplay').innerHTML = `👋 ${currentUser.name}`;
+        loadAllData();
+    }
+
+    window.doLogin = doLogin; window.showPanel = showPanel; window.logout = logout;
+    window.toggleSection = toggleSection; window.toggleAnswer = toggleAnswer;
+    window.openVideoPlayer = openVideoPlayer; window.closeVideoModal = closeVideoModal;
+    window.showPDFList = showPDFList; window.closePDFListModal = closePDFListModal;
+    window.openPDFViewer = openPDFViewer; window.closePDFViewerModal = closePDFViewerModal;
+    window.downloadCurrentPDF = downloadCurrentPDF; window.startFullTest = startFullTest;
+    window.submitTest = submitTest; window.selectAnswer = selectAnswer; window.showResults = showResults;
+    window.closeTestModal = closeTestModal; window.closeAllModals = closeAllModals;
+    window.openImageZoom = openImageZoom; window.closeImageZoom = closeImageZoom;
+</script>
+</body>
+</html>
